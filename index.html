@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - CIS 195 Final Project</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="site-header d-flex justify-content-between align-items-center px-3 py-2">
+    <div>
+        <h1 class="site-title m-0">Ava White Dog - CIS 195 Final Project</h1>
+        <p class="site-subtitle m-0">Web Design - Final Exam - 12/9/25</p>
+    </div>
+    <button id="menu-btn" class="btn btn-outline-light d-md-none">Menu</button>
+    <nav id="nav-menu" class="d-none d-md-flex gap-3">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="classes.html">Classes</a>
+        <a href="projects.html">Projects</a>
+    </nav>
+</header>
+
+<main class="container py-4">
+    <section class="mb-4 text-center hero-card">
+        <h2 class="mb-3">Welcome</h2>
+        <p class="lead">
+            Hi, I am Ava White Dog. I am a hardworking mom, student, and web designer in training.
+            This site is my CIS 195 final project and it brings together the skills I practiced all semester.
+        </p>
+        <button id="colorBtn" class="btn btn-accent mt-3">Change Background Color</button>
+    </section>
+
+    <section class="row g-4">
+        <article class="col-md-6">
+            <div class="info-card h-100">
+                <h3>What this site shows</h3>
+                <p>
+                    This project includes a responsive layout, a mobile drop-down menu, a CSS grid page,
+                    a Bootstrap grid page, and a page that highlights my earlier projects with Instructor Huda Judeh.
+                </p>
+            </div>
+        </article>
+        <article class="col-md-6">
+            <div class="info-card h-100">
+                <h3>How I built it</h3>
+                <p>
+                    I used HTML5 semantic elements, external CSS, JavaScript for interactivity,
+                    and Bootstrap for faster layout work. I tested it on different screen sizes
+                    to make sure it looks good on phones and desktops.
+                </p>
+            </div>
+        </article>
+    </section>
+</main>
+
+<footer class="site-footer text-center p-3">
+    <p class="m-0">&copy; 2025 Ava White Dog - CIS 195 Web Design</p>
+</footer>
+
+<script src="js/menu.js"></script>
+<script>
+document.getElementById("colorBtn").addEventListener("click", function () {
+    const colors = ["#eef2ff", "#fdf2f8", "#ecfeff", "#fef9c3", "#f5f5f5"];
+    const current = document.body.dataset.bgIndex ? parseInt(document.body.dataset.bgIndex) : 0;
+    const next = (current + 1) % colors.length;
+    document.body.style.backgroundColor = colors[next];
+    document.body.dataset.bgIndex = next;
+});
+</script>
+</body>
+</html>
